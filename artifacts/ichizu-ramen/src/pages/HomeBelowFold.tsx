@@ -1,10 +1,9 @@
-import { useEffect } from 'react';
 import * as m from 'framer-motion/m';
 import { FadeIn } from '@/components/ui/fade-in';
 import { Logo } from '@/components/Logo';
 import { menuData } from '@/data/menu';
 import { reviews } from '@/data/reviews';
-import { track } from '@/lib/track';
+import { trackLink } from '@/lib/track';
 
 import woodBg from '@/assets/wood-bg.webp';
 import atmosphereImg from '@/assets/real/interior-c.jpg';
@@ -21,19 +20,11 @@ import galleryBowlShoyu from '@/assets/gallery/bowl-shoyu.jpg';
 import galleryBowlIekei from '@/assets/gallery/bowl-iekei.jpg';
 import galleryBowlShio from '@/assets/gallery/bowl-shio.jpg';
 
-interface HomeBelowFoldProps {
-  onReady: () => void;
-}
-
-export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
-  useEffect(() => {
-    onReady();
-  }, [onReady]);
-
+export default function HomeBelowFold() {
   return (
     <>
       {/* Philosophy Section */}
-      <section id="philosophy" className="py-20 md:py-32 px-6 relative overflow-hidden">
+      <section id="philosophy" tabIndex={-1} aria-label="Our story" className="py-20 md:py-32 px-6 relative overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img src={woodBg} alt="" className="w-full h-full object-cover" aria-hidden="true" />
           <div className="absolute inset-0 bg-black/80" />
@@ -42,26 +33,27 @@ export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
           <div>
             <FadeIn>
               <h2 className="text-3xl md:text-5xl font-serif mb-8 leading-tight">
-                No substitutions.<br />
-                No takeout.
+                Our Story
               </h2>
             </FadeIn>
             <FadeIn delay={0.2}>
               <div className="space-y-6 font-sans text-muted-foreground leading-relaxed text-sm md:text-base">
                 <p>
-                  "Ichizu" translates to single-minded devotion. It is the philosophy that drives every decision in this room.
+                  I didn't come from the restaurant industry. Ramen Ichizu started as a passion project. Once I decided to pursue it, I became obsessed with Japanese soul food.
                 </p>
                 <p>
-                  Our noodles are crafted in-house daily. The broth simmers for hours to achieve the perfect balance of clarity and depth. Every bowl is constructed with obsessive precision.
+                  That pursuit of constant learning is what defines Ichizu. The name Ichizu (一途) reflects single-minded devotion to one path. For us, that means continually refining our ramen, food, hospitality, and the experience we create.
                 </p>
                 <p>
-                  To respect the craft and the integrity of the dish, we do not alter our recipes. The ramen is served exactly as intended, and meant to be consumed immediately.
+                  The goal has never been to build the biggest ramen shop.
                 </p>
+                <p className="text-foreground">The goal is to build one of the best.</p>
+                <p className="text-sm">Mike Harrison, Founder</p>
               </div>
             </FadeIn>
           </div>
           <FadeIn direction="left" delay={0.3} className="relative h-[60vh] md:h-[80vh] overflow-hidden">
-            <img src={noodlePullImg} alt="Hand-pulled house-made ramen noodles at Ramen Ichizu &amp; Bar" className="w-full h-full object-cover object-center scale-125 filter grayscale-[20%]" loading="lazy" decoding="async" />
+            <img src={noodlePullImg} alt="House-made ramen noodles at Ramen Ichizu &amp; Bar" className="w-full h-full object-cover object-center scale-125 filter grayscale-[20%]" loading="lazy" decoding="async" />
             <div className="absolute inset-0 ring-1 ring-inset ring-white/10" />
           </FadeIn>
         </div>
@@ -78,10 +70,10 @@ export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
             <FadeIn delay={0.2}>
               <div className="space-y-6 font-sans text-muted-foreground leading-relaxed">
                 <p>
-                  Studied at the prestigious Rajuku Ramen School in Tokyo under the watchful eye of Master Chef Takeshi Koitani.
+                  My first ramen training came from Keizo Shimamoto of Ramen Shack, who taught me how to make noodles from scratch. I later traveled to Tokyo to train under Chef Takeshi Koitani of Jiraigen and Rajuku, and staged with Chef Daisuke Watanabe of Ramen Feel.
                 </p>
                 <p>
-                  Following a successful tenure at Hana Ramen Bar in Park City, Chef Harrison brought his discipline to Salt Lake City's Central Ninth neighborhood, opening a late-night counter dedicated purely to the art of the bowl.
+                  I then brought Koitani, Watanabe, and Takuro Yanase of Ramen Break Beats to Salt Lake City for pop-ups and hands-on training with our team. As we expanded into izakaya yakitori, we also brought in Yakitori Guy to train our staff.
                 </p>
               </div>
             </FadeIn>
@@ -103,7 +95,7 @@ export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
       </section>
 
       {/* Gallery Section */}
-      <section id="gallery" className="py-20 md:py-32 px-6 max-w-6xl mx-auto">
+      <section id="gallery" tabIndex={-1} aria-label="Food gallery" className="py-20 md:py-32 px-6 max-w-6xl mx-auto">
         <FadeIn className="text-center mb-12 md:mb-20">
           <h2 className="text-5xl font-serif mb-4">Gallery</h2>
           <div className="w-8 h-[1px] bg-white/20 mx-auto" />
@@ -136,14 +128,25 @@ export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
       </section>
 
       {/* Menu Section */}
-      <section id="menu" className="py-20 md:py-32 px-6 max-w-5xl md:max-w-6xl mx-auto">
+      <section id="menu" tabIndex={-1} aria-label="Restaurant menu" className="py-20 md:py-32 px-6 max-w-5xl md:max-w-6xl mx-auto">
         <FadeIn className="text-center mb-14 md:mb-24">
           <h2 className="text-5xl font-serif mb-4">The Menu</h2>
-          <p className="hidden md:block text-center font-serif italic text-white/50 md:text-lg mb-3">
-            Noodles made in-house daily.
-          </p>
           <div className="w-8 h-[1px] bg-white/20 mx-auto" />
         </FadeIn>
+
+        <nav aria-label="Menu categories" className="mb-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/80">
+          {['Ramen', 'Seasonal', 'Sides', 'Add-Ons', 'Mini Donburi', 'Dessert', 'Draft Beer'].map((category) => (
+            <a key={category} href={`#menu-${category.toLowerCase().replace(/\s+/g, '-')}`} className="inline-flex min-h-11 items-center underline underline-offset-4 decoration-white/30 hover:decoration-white">{category}</a>
+          ))}
+        </nav>
+
+        <div className="mx-auto mb-14 max-w-3xl space-y-5 font-sans text-base leading-relaxed text-muted-foreground md:mb-24">
+          <p>Rooted in the shokunin spirit, a lifelong devotion to mastering one's craft, Ramen Ichizu is a love letter to Japanese soul food.</p>
+          <p>We believe the smallest details matter. Our broths, tare, aroma oils, noodles, wonton skins, toppings, and sauces are made in-house from scratch, with technique and intention behind every component.</p>
+          <p>We source pasture-raised local meats, seasonal produce, premium Hokkaido flour, and carefully selected ingredients from Japan, bringing together Japanese tradition and the best of what Utah has to offer.</p>
+          <p>From ramen and handmade gyoza to yakitori and modern izakaya dishes, our menu is constantly evolving.</p>
+          <p className="text-foreground">100% house-made. Never stop refining.</p>
+        </div>
 
         <div className="grid md:grid-cols-2 gap-x-24 md:gap-x-28 gap-y-14 md:gap-y-20">
           <div className="space-y-16">
@@ -172,7 +175,8 @@ export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
       </section>
 
       {/* Hours & Location */}
-      <section id="visit" className="py-20 md:py-32 px-6 border-t border-white/5 bg-[#050505]">
+      <section id="visit" tabIndex={-1} aria-label="Visit and contact" className="py-20 md:py-32 px-6 bg-[#050505]">
+        <h2 className="mb-12 text-center font-serif text-4xl md:text-5xl">Find us in Central Ninth</h2>
         <div className="mx-auto mt-0 w-full max-w-4xl text-center">
           <div className="h-72 md:h-96">
             <iframe
@@ -188,7 +192,7 @@ export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
             href="https://www.google.com/maps/dir/?api=1&destination=915+Washington+St+Salt+Lake+City+UT+84101"
             target="_blank"
             rel="noreferrer"
-            onClick={() => track('directions_click')}
+            onClick={(event) => trackLink('directions_click', event.currentTarget)}
             className="mt-4 inline-block py-2 md:py-0 underline underline-offset-4 decoration-white/30 hover:decoration-white"
           >
             Get directions
@@ -196,32 +200,11 @@ export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
         </div>
 
         <div className="mx-auto mt-16 md:mt-24 max-w-4xl text-center">
-          <p className="font-serif text-7xl md:text-8xl">4.4</p>
-          <div className="mt-3 flex justify-center gap-1" role="img" aria-label="4.4 out of 5 stars">
-            {Array.from({ length: 5 }, (_, index) => (
-              <svg key={index} aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5">
-                {index === 4 && (
-                  <defs>
-                    <linearGradient id="google-review-partial-star" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="40%" stopColor="#C6A56B" />
-                      <stop offset="40%" stopColor="#C6A56B" stopOpacity="0.25" />
-                      <stop offset="100%" stopColor="#C6A56B" stopOpacity="0.25" />
-                    </linearGradient>
-                  </defs>
-                )}
-                <path
-                  d="M12 2L14.9 8.3L22 9.1L16.8 13.7L18.3 20.7L12 17.1L5.7 20.7L7.2 13.7L2 9.1L9.1 8.3L12 2Z"
-                  fill={index === 4 ? 'url(#google-review-partial-star)' : '#C6A56B'}
-                />
-              </svg>
-            ))}
-          </div>
-          <p className="mt-3 text-muted-foreground">from 460+ Google reviews</p>
           <a
             href="https://www.google.com/maps/search/?api=1&query=Ramen+Ichizu+%26+Bar+915+Washington+St+Salt+Lake+City+UT"
             target="_blank"
             rel="noreferrer"
-            onClick={() => track('reviews_click')}
+            onClick={(event) => trackLink('reviews_click', event.currentTarget)}
             className="mt-2 inline-block py-2 md:py-0 underline underline-offset-4 decoration-white/30 hover:decoration-white"
           >
             Read reviews on Google
@@ -252,7 +235,7 @@ export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
                   href="https://www.google.com/maps/search/?api=1&query=915+Washington+St+Salt+Lake+City+UT+84101"
                   target="_blank"
                   rel="noreferrer"
-                  onClick={() => track('address_click')}
+                  onClick={(event) => trackLink('directions_click', event.currentTarget)}
                   className="inline-block py-1 md:inline md:py-0 underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors"
                 >
                   915 Washington St<br />
@@ -266,20 +249,27 @@ export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
             <FadeIn delay={0.2}>
               <h4 className="font-serif text-xl mb-4">Hours</h4>
               <ul className="text-muted-foreground space-y-2">
-                <li><span className="text-white/60">Mon, Wed, Thu</span><br />12PM–2:30PM / 5PM–9PM</li>
-                <li><span className="text-white/60">Tue</span><br />12PM–2:30PM (lunch only)</li>
-                <li><span className="text-white/60">Fri–Sat</span><br />12PM–12AM</li>
-                <li><span className="text-white/60">Sun</span><br />12PM–9PM</li>
+                <li><span className="text-white/60">Mon, Wed, Thu</span><br />12PM-2:30PM / 5PM-9PM</li>
+                <li><span className="text-white/60">Tue</span><br />12PM-2:30PM (lunch only)</li>
+                <li><span className="text-white/60">Fri-Sat</span><br />12PM-12AM</li>
+                <li><span className="text-white/60">Sun</span><br />12PM-9PM</li>
               </ul>
             </FadeIn>
 
             <FadeIn delay={0.3}>
               <h4 className="font-serif text-xl mb-4">Connect</h4>
               <a
+                href="tel:+18014482549"
+                onClick={(event) => trackLink('phone_click', event.currentTarget)}
+                className="mb-3 flex min-h-11 items-center justify-center text-white underline underline-offset-4 decoration-white/30 hover:decoration-white"
+              >
+                (801) 448-2549
+              </a>
+              <a
                 href="https://www.instagram.com/ramen_ichizu/"
                 target="_blank"
                 rel="noreferrer"
-                onClick={() => track('instagram_click')}
+                onClick={(event) => trackLink('instagram_click', event.currentTarget)}
                 className="inline-block py-1 md:inline-flex md:py-0 items-center gap-2 text-white border-b border-white/20 pb-1 hover:border-white transition-colors"
               >
                 @ramen_ichizu
@@ -305,7 +295,7 @@ export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
 function MenuCategory({ title, items, compact = false, featured = false }: { title: string; items: any[]; compact?: boolean; featured?: boolean }) {
   return (
     <FadeIn>
-      <div className="mb-10 group">
+      <div id={`menu-${title.toLowerCase().replace(/\s+/g, '-')}`} tabIndex={-1} className="mb-10 group scroll-mt-28">
         <h3 className="font-serif text-2xl md:text-3xl mb-8 flex items-center gap-4">
           <span className="relative">
             {title}
@@ -326,7 +316,7 @@ function MenuCategory({ title, items, compact = false, featured = false }: { tit
                   )}
                 </div>
                 <div aria-hidden="true" className="mx-2 min-w-3 flex-1 self-baseline border-b border-dotted border-white/15 md:border-white/25 transition-colors duration-300 group-hover/menu-item:border-white/30" />
-                <span className={`text-white/60 tabular-nums ${featured ? 'md:font-serif md:text-xl' : ''}`}>${item.price}</span>
+                <span className={`shrink-0 whitespace-nowrap text-white/80 tabular-nums ${featured ? 'md:font-serif md:text-xl' : ''}`}>${item.price}</span>
               </div>
               {!compact && item.desc && (
                 <p className="text-[13px] md:text-[15px] text-muted-foreground mt-2 leading-relaxed max-w-[85%] md:max-w-[92%] md:transition-colors md:duration-300 md:group-hover/menu-item:text-white/70">

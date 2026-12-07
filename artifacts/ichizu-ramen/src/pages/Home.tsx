@@ -1,27 +1,23 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
-import { useScroll, useTransform } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import * as m from 'framer-motion/m';
 import { Menu as MenuIcon, X as CloseIcon } from 'lucide-react';
-import { FadeIn } from '@/components/ui/fade-in';
 import { Logo } from '@/components/Logo';
-import { track } from '@/lib/track';
+import HomeBelowFold from './HomeBelowFold';
 
 import heroImg from '@/assets/real/hero-new.jpg';
 import heroVideo from '@/assets/hero.mp4';
 
-const HomeBelowFold = lazy(() => import('./HomeBelowFold'));
-
 export default function Home() {
+  const reduceMotion = useReducedMotion();
   const { scrollY } = useScroll();
-  const heroY = useTransform(scrollY, [0, 1000], [0, 300]);
-  const heroOpacity = useTransform(scrollY, [0, 500], [1, 0]);
+  const heroY = useTransform(scrollY, [0, 1000], [0, 180]);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [shouldLoadBelowFold, setShouldLoadBelowFold] = useState(false);
-  const [belowFoldReady, setBelowFoldReady] = useState(false);
-  const [pendingNavTarget, setPendingNavTarget] = useState<string | null>(null);
-
-  const handleBelowFoldReady = useCallback(() => setBelowFoldReady(true), []);
+  const [videoPaused, setVideoPaused] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setIsScrolled(scrollY.get() > 40);
@@ -29,190 +25,117 @@ export default function Home() {
   }, [scrollY]);
 
   useEffect(() => {
-    const threshold = Math.min(window.innerHeight * 0.15, 120);
-    const loadBelowFoldOnScroll = () => {
-      if (window.scrollY >= threshold) {
-        setShouldLoadBelowFold(true);
-        window.removeEventListener('scroll', loadBelowFoldOnScroll);
+    if (!mobileMenuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const controls = menuRef.current?.querySelectorAll<HTMLElement>('button, a[href]');
+    controls?.[0]?.focus();
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setMobileMenuOpen(false);
+        window.requestAnimationFrame(() => menuToggleRef.current?.focus());
+      }
+      if (event.key === 'Tab' && controls?.length) {
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
+    const desktop = window.matchMedia('(min-width: 640px)');
+    const closeOnDesktop = () => { if (desktop.matches) setMobileMenuOpen(false); };
+    desktop.addEventListener('change', closeOnDesktop);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKey);
+      desktop.removeEventListener('change', closeOnDesktop);
+    };
+  }, [mobileMenuOpen]);
 
-    if (window.scrollY >= threshold) {
-      setShouldLoadBelowFold(true);
-    } else {
-      window.addEventListener('scroll', loadBelowFoldOnScroll, { passive: true });
-    }
-
-    const initialHash = window.location.hash.slice(1);
-    if (initialHash && initialHash !== 'hero') {
-      setPendingNavTarget(initialHash);
-      setShouldLoadBelowFold(true);
-    }
-
-    return () => window.removeEventListener('scroll', loadBelowFoldOnScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!belowFoldReady || !pendingNavTarget) return;
-
-    const frame = window.requestAnimationFrame(() => {
-      document.getElementById(pendingNavTarget)?.scrollIntoView({ behavior: 'smooth' });
-      setPendingNavTarget(null);
-    });
-
-    return () => window.cancelAnimationFrame(frame);
-  }, [belowFoldReady, pendingNavTarget]);
-
-  // Smooth scroll for nav links
-  const scrollTo = (id: string) => {
+  const closeMenu = () => {
     setMobileMenuOpen(false);
+    window.requestAnimationFrame(() => menuToggleRef.current?.focus());
+  };
 
-    if (id === 'hero') {
-      setPendingNavTarget(null);
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-      return;
+  const followMenuLink = (id: string) => {
+    setMobileMenuOpen(false);
+    window.requestAnimationFrame(() => document.getElementById(id)?.focus({ preventScroll: true }));
+  };
+
+  const toggleVideo = async () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      try { await video.play(); } catch { setVideoPaused(true); }
+    } else {
+      video.pause();
     }
-
-    if (belowFoldReady) {
-      setPendingNavTarget(null);
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-      return;
-    }
-
-    setPendingNavTarget(id);
-    setShouldLoadBelowFold(true);
   };
 
   const navLinks = [
-    { id: 'philosophy', label: 'Devotion' },
-    { id: 'gallery', label: 'Gallery' },
     { id: 'menu', label: 'Menu' },
-    { id: 'visit', label: 'Visit' },
+    { id: 'philosophy', label: 'Our Story' },
+    { id: 'gallery', label: 'Gallery' },
   ];
 
-  // TODO: the Reserve button currently scrolls to the Visit section as a placeholder.
-  // Swap onClick for a real reservation link (OpenTable, Resy, Toast, etc.)
-  // or a tel: link once the client decides how they're taking reservations.
-
   return (
-    <div className="bg-background min-h-screen text-foreground overflow-hidden selection:bg-white/20 selection:text-white">
-
-      {/* Navigation */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-6 text-white ${isScrolled ? 'bg-background/90 backdrop-blur-md' : 'mix-blend-difference'}`}>
-        <div className="flex items-center gap-3 cursor-pointer" onClick={() => scrollTo('hero')}>
+    <div className="bg-background min-h-screen text-foreground overflow-x-clip selection:bg-white/20 selection:text-white">
+      <a href="#menu" className="skip-link">Skip to menu</a>
+      <nav aria-label="Main navigation" aria-hidden={mobileMenuOpen || undefined} inert={mobileMenuOpen} className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-5 text-white ${isScrolled ? 'bg-background/95' : 'bg-black/30'}`}>
+        <a aria-label="Ichizu, back to top" className="flex items-center gap-3 min-h-11" href="#hero">
           <Logo className="w-8 h-8" />
           <span className="font-serif tracking-widest text-sm uppercase hidden sm:block">Ichizu</span>
-        </div>
-
-        {/* Desktop links (sm and up) */}
+        </a>
         <div className="hidden sm:flex gap-6 text-xs tracking-widest uppercase font-sans items-center">
           {navLinks.map((link) => (
-            <button key={link.id} onClick={() => scrollTo(link.id)} className="hover:text-white/60 transition-colors">
-              {link.label}
-            </button>
+            <a key={link.id} href={`#${link.id}`} className="inline-flex min-h-11 items-center hover:text-white/70 transition-colors">{link.label}</a>
           ))}
-          <button
-            onClick={() => {
-              track('reserve_click', { placement: 'nav' });
-              scrollTo('visit');
-            }}
-            className="border border-white/40 rounded-full px-4 py-1.5 normal-case tracking-normal font-sans text-xs hover:bg-white hover:text-black transition-colors"
-          >
-            Reserve
-          </button>
+          <a href="#visit" className="border border-white/40 rounded-full px-4 min-h-11 inline-flex items-center normal-case tracking-normal hover:bg-white hover:text-black transition-colors">Visit Us</a>
         </div>
-
-        {/* Mobile controls (below sm): Reserve button + hamburger toggle */}
-        <div className="flex sm:hidden items-center gap-3 text-xs tracking-widest uppercase font-sans">
-          <button
-            onClick={() => {
-              track('reserve_click', { placement: 'mobile_menu' });
-              scrollTo('visit');
-            }}
-            className="border border-white/40 rounded-full px-3 py-1.5 normal-case tracking-normal font-sans text-xs hover:bg-white hover:text-black transition-colors"
-          >
-            Reserve
-          </button>
-          <button
-            onClick={() => setMobileMenuOpen((open) => !open)}
-            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={mobileMenuOpen}
-            className="p-1"
-          >
-            {mobileMenuOpen ? <CloseIcon className="w-6 h-6" /> : <MenuIcon className="w-6 h-6" />}
+        <div className="flex sm:hidden items-center gap-3 text-xs font-sans">
+          <a href="#visit" className="border border-white/40 rounded-full px-4 min-h-11 inline-flex items-center hover:bg-white hover:text-black transition-colors">Visit Us</a>
+          <button ref={menuToggleRef} onClick={() => setMobileMenuOpen(true)} aria-label="Open menu" aria-expanded={mobileMenuOpen} aria-controls="mobile-navigation" className="flex h-11 w-11 items-center justify-center">
+            <MenuIcon className="w-6 h-6" />
           </button>
         </div>
       </nav>
 
-      {/* Mobile menu panel */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-background/98 backdrop-blur-sm flex flex-col items-center justify-center gap-10 sm:hidden">
+        <div ref={menuRef} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Site navigation" className="fixed inset-0 z-[60] bg-background flex flex-col items-center justify-center gap-7 overflow-y-auto px-6 py-24 sm:hidden">
+          <button onClick={closeMenu} aria-label="Close menu" className="absolute right-6 top-5 flex h-11 w-11 items-center justify-center"><CloseIcon className="w-6 h-6" /></button>
           {navLinks.map((link) => (
-            <button
-              key={link.id}
-              onClick={() => scrollTo(link.id)}
-              className="font-serif text-3xl text-white/90 hover:text-white transition-colors"
-            >
-              {link.label}
-            </button>
+            <a key={link.id} href={`#${link.id}`} onClick={() => followMenuLink(link.id)} className="font-serif text-3xl min-h-12 text-white/90 hover:text-white">{link.label}</a>
           ))}
+          <a href="#visit" onClick={() => followMenuLink('visit')} className="font-serif text-3xl min-h-12 text-white/90 hover:text-white">Visit</a>
         </div>
       )}
 
-      {/* Hero Section */}
-      <section id="hero" className="relative h-[100dvh] w-full flex items-center justify-center overflow-hidden">
-        <m.div
-          style={{ y: heroY, opacity: heroOpacity }}
-          className="absolute inset-0 w-full h-full"
-        >
-          <div className="absolute inset-0 bg-black/60 z-10" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-10" />
-          <video
-            src={heroVideo}
-            preload="metadata"
-            autoPlay
-            muted
-            loop
-            playsInline
-            poster={heroImg}
-            className="w-full h-full object-cover object-center"
-          />
-        </m.div>
-
-        <div className="relative z-20 text-center flex flex-col items-center">
-          <div className="relative">
-            <h1 className="text-8xl md:text-[12rem] font-serif leading-none tracking-tight text-white/90 font-light mb-4 flex items-center gap-4 drop-shadow-2xl">
-              <span aria-hidden="true">一途</span>
-              <span className="sr-only">Ramen Ichizu &amp; Bar, Japanese ramen in Salt Lake City</span>
-            </h1>
+      <main inert={mobileMenuOpen}>
+        <section id="hero" tabIndex={-1} aria-label="Ramen Ichizu & Bar" className="relative min-h-[42rem] h-[100svh] w-full flex items-center justify-center overflow-hidden px-6 pb-24 pt-28">
+          <m.div style={{ y: reduceMotion ? 0 : heroY }} className="absolute inset-0 w-full h-full">
+            <div className="absolute inset-0 bg-black/60 z-10" />
+            <video ref={videoRef} src={reduceMotion ? undefined : heroVideo} preload="metadata" autoPlay={!reduceMotion} muted loop playsInline poster={heroImg} onPlay={() => setVideoPaused(false)} onPause={() => setVideoPaused(true)} aria-hidden="true" className="w-full h-full object-cover object-center" />
+          </m.div>
+          <div className="relative z-20 text-center flex flex-col items-center max-w-xl">
+            <span aria-hidden="true" lang="ja" className="text-[7rem] md:text-[11rem] font-serif leading-none text-white/95 mb-6">一途</span>
+            <h1 className="font-sans text-xl sm:text-2xl font-normal tracking-[0.06em] text-white">Ramen Ichizu &amp; Bar</h1>
+            <p className="mt-4 font-sans uppercase tracking-[0.18em] text-[11px] sm:text-xs text-white/80">Single-Minded Devotion</p>
+            <p className="mt-6 font-sans text-sm text-white/80">Japanese soul food in Salt Lake City's Central Ninth</p>
+            <a href="#menu" className="mt-8 min-h-12 inline-flex items-center px-7 bg-white text-black font-sans text-sm hover:bg-white/85 transition-colors">Explore the menu</a>
           </div>
-          <FadeIn delay={0.4} direction="up">
-            <p className="font-sans uppercase tracking-[0.4em] text-sm md:text-base text-white/70">
-              Single-Minded Devotion
-            </p>
-          </FadeIn>
-          <FadeIn delay={0.6} direction="up">
-            <div className="mt-12 w-[1px] h-24 bg-white/30 mx-auto" />
-          </FadeIn>
-        </div>
-      </section>
-
-      <div>
-        {shouldLoadBelowFold ? (
-          <Suspense fallback={<BelowFoldPlaceholder />}>
-            <HomeBelowFold onReady={handleBelowFoldReady} />
-          </Suspense>
-        ) : (
-          <BelowFoldPlaceholder />
-        )}
-      </div>
-
+          {!reduceMotion && (
+            <button onClick={toggleVideo} aria-label={videoPaused ? 'Play background video' : 'Pause background video'} className="absolute bottom-5 right-6 z-20 min-h-11 px-3 text-xs text-white/80 underline underline-offset-4">{videoPaused ? 'Play video' : 'Pause video'}</button>
+          )}
+        </section>
+        <HomeBelowFold />
+      </main>
     </div>
-  );
-}
-
-function BelowFoldPlaceholder() {
-  return (
-    <div aria-hidden="true" className="min-h-screen bg-background" />
   );
 }

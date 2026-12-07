@@ -33,9 +33,36 @@ test('missing or blocked analytics cannot break an interaction', () => {
 test('navigation never claims a reservation or fires unsupported events', () => {
   assert.equal((home.match(/Visit Us/g) || []).length, 2);
   assert.doesNotMatch(home, /label: 'Visit'/);
-  assert.doesNotMatch(home + below, /reserve_click|reservation_click|order_online_click|phone_click/);
+  assert.doesNotMatch(home + below, /reserve_click|reservation_click|order_online_click/);
   assert.doesNotMatch(below, /addEventListener/);
   assert.equal((below.match(/trackLink\('directions_click'/g) || []).length, 2);
+});
+
+test('public telephone links send exactly one phone event per action', () => {
+  const calls = [];
+  globalThis.window = { location: { href: 'https://example.test/' }, gtag: (...args) => calls.push(args) };
+  trackLink('phone_click', { href: 'tel:+18014482549', innerText: '(801) 448-2549' });
+  assert.deepEqual(calls, [['event', 'phone_click', {
+    link_url: 'tel:+18014482549', link_text: '(801) 448-2549', page_location: 'https://example.test/',
+  }]]);
+  for (const source of [below, read('src/pages/privacy.tsx')]) {
+    assert.match(source, /href="tel:\+18014482549"/);
+    assert.equal((source.match(/trackLink\('phone_click'/g) || []).length, 1);
+  }
+  assert.doesNotMatch(read('src/pages/privacy.tsx'), /harrison@gmail|mailto:/i);
+  delete globalThis.window;
+});
+
+test('essential content and real anchor navigation do not wait for scroll', () => {
+  assert.match(home, /import HomeBelowFold from/);
+  assert.match(home, /<HomeBelowFold \/>/);
+  assert.doesNotMatch(home, /shouldLoadBelowFold|BelowFoldPlaceholder|Suspense/);
+  assert.match(home, /href="#menu"/);
+  assert.match(home, /<h1[^>]*>Ramen Ichizu &amp; Bar<\/h1>/);
+  assert.match(home, /role="dialog" aria-modal="true"/);
+  assert.match(home, /event.key === 'Tab'/);
+  assert.match(home, /Pause background video/);
+  assert.doesNotMatch(below, /460\+|google-review-partial-star|>4\.4</);
 });
 
 test('approved content replaces placeholder history', () => {

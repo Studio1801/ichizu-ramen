@@ -14,7 +14,7 @@ export function track(event: string, params?: Record<string, string>) {
   }
 }
 
-type LinkEvent = 'directions_click' | 'reviews_click' | 'instagram_click';
+type LinkEvent = 'directions_click' | 'phone_click' | 'reviews_click' | 'instagram_click';
 
 // Called by one React click handler per link, never by a global listener.
 export function trackLink(event: LinkEvent, link: HTMLAnchorElement) {

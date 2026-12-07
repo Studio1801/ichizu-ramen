@@ -14,7 +14,7 @@ interface FadeInProps {
 export function FadeIn({
   children,
   delay = 0,
-  direction = 'up',
+  direction = 'none',
   className,
   duration = 0.8,
   fullWidth = false,
@@ -30,7 +30,7 @@ export function FadeIn({
 
   return (
     <m.div
-      initial={reduceMotion ? false : {
+      initial={reduceMotion || direction === 'none' ? false : {
         opacity: 0,
         ...directions[direction],
       }}

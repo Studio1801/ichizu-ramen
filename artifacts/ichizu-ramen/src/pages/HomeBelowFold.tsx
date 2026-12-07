@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import * as m from 'framer-motion/m';
 import { FadeIn } from '@/components/ui/fade-in';
 import { Logo } from '@/components/Logo';
@@ -21,19 +20,11 @@ import galleryBowlShoyu from '@/assets/gallery/bowl-shoyu.jpg';
 import galleryBowlIekei from '@/assets/gallery/bowl-iekei.jpg';
 import galleryBowlShio from '@/assets/gallery/bowl-shio.jpg';
 
-interface HomeBelowFoldProps {
-  onReady: () => void;
-}
-
-export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
-  useEffect(() => {
-    onReady();
-  }, [onReady]);
-
+export default function HomeBelowFold() {
   return (
     <>
       {/* Philosophy Section */}
-      <section id="philosophy" className="py-20 md:py-32 px-6 relative overflow-hidden">
+      <section id="philosophy" tabIndex={-1} aria-label="Our story" className="py-20 md:py-32 px-6 relative overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img src={woodBg} alt="" className="w-full h-full object-cover" aria-hidden="true" />
           <div className="absolute inset-0 bg-black/80" />
@@ -62,7 +53,7 @@ export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
             </FadeIn>
           </div>
           <FadeIn direction="left" delay={0.3} className="relative h-[60vh] md:h-[80vh] overflow-hidden">
-            <img src={noodlePullImg} alt="Hand-pulled house-made ramen noodles at Ramen Ichizu &amp; Bar" className="w-full h-full object-cover object-center scale-125 filter grayscale-[20%]" loading="lazy" decoding="async" />
+            <img src={noodlePullImg} alt="House-made ramen noodles at Ramen Ichizu &amp; Bar" className="w-full h-full object-cover object-center scale-125 filter grayscale-[20%]" loading="lazy" decoding="async" />
             <div className="absolute inset-0 ring-1 ring-inset ring-white/10" />
           </FadeIn>
         </div>
@@ -104,7 +95,7 @@ export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
       </section>
 
       {/* Gallery Section */}
-      <section id="gallery" className="py-20 md:py-32 px-6 max-w-6xl mx-auto">
+      <section id="gallery" tabIndex={-1} aria-label="Food gallery" className="py-20 md:py-32 px-6 max-w-6xl mx-auto">
         <FadeIn className="text-center mb-12 md:mb-20">
           <h2 className="text-5xl font-serif mb-4">Gallery</h2>
           <div className="w-8 h-[1px] bg-white/20 mx-auto" />
@@ -137,11 +128,17 @@ export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
       </section>
 
       {/* Menu Section */}
-      <section id="menu" className="py-20 md:py-32 px-6 max-w-5xl md:max-w-6xl mx-auto">
+      <section id="menu" tabIndex={-1} aria-label="Restaurant menu" className="py-20 md:py-32 px-6 max-w-5xl md:max-w-6xl mx-auto">
         <FadeIn className="text-center mb-14 md:mb-24">
           <h2 className="text-5xl font-serif mb-4">The Menu</h2>
           <div className="w-8 h-[1px] bg-white/20 mx-auto" />
         </FadeIn>
+
+        <nav aria-label="Menu categories" className="mb-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/80">
+          {['Ramen', 'Seasonal', 'Sides', 'Add-Ons', 'Mini Donburi', 'Dessert', 'Draft Beer'].map((category) => (
+            <a key={category} href={`#menu-${category.toLowerCase().replace(/\s+/g, '-')}`} className="inline-flex min-h-11 items-center underline underline-offset-4 decoration-white/30 hover:decoration-white">{category}</a>
+          ))}
+        </nav>
 
         <div className="mx-auto mb-14 max-w-3xl space-y-5 font-sans text-base leading-relaxed text-muted-foreground md:mb-24">
           <p>Rooted in the shokunin spirit, a lifelong devotion to mastering one's craft, Ramen Ichizu is a love letter to Japanese soul food.</p>
@@ -178,7 +175,8 @@ export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
       </section>
 
       {/* Hours & Location */}
-      <section id="visit" className="py-20 md:py-32 px-6 border-t border-white/5 bg-[#050505]">
+      <section id="visit" tabIndex={-1} aria-label="Visit and contact" className="py-20 md:py-32 px-6 bg-[#050505]">
+        <h2 className="mb-12 text-center font-serif text-4xl md:text-5xl">Find us in Central Ninth</h2>
         <div className="mx-auto mt-0 w-full max-w-4xl text-center">
           <div className="h-72 md:h-96">
             <iframe
@@ -202,27 +200,6 @@ export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
         </div>
 
         <div className="mx-auto mt-16 md:mt-24 max-w-4xl text-center">
-          <p className="font-serif text-7xl md:text-8xl">4.4</p>
-          <div className="mt-3 flex justify-center gap-1" role="img" aria-label="4.4 out of 5 stars">
-            {Array.from({ length: 5 }, (_, index) => (
-              <svg key={index} aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5">
-                {index === 4 && (
-                  <defs>
-                    <linearGradient id="google-review-partial-star" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="40%" stopColor="#C6A56B" />
-                      <stop offset="40%" stopColor="#C6A56B" stopOpacity="0.25" />
-                      <stop offset="100%" stopColor="#C6A56B" stopOpacity="0.25" />
-                    </linearGradient>
-                  </defs>
-                )}
-                <path
-                  d="M12 2L14.9 8.3L22 9.1L16.8 13.7L18.3 20.7L12 17.1L5.7 20.7L7.2 13.7L2 9.1L9.1 8.3L12 2Z"
-                  fill={index === 4 ? 'url(#google-review-partial-star)' : '#C6A56B'}
-                />
-              </svg>
-            ))}
-          </div>
-          <p className="mt-3 text-muted-foreground">from 460+ Google reviews</p>
           <a
             href="https://www.google.com/maps/search/?api=1&query=Ramen+Ichizu+%26+Bar+915+Washington+St+Salt+Lake+City+UT"
             target="_blank"
@@ -282,6 +259,13 @@ export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
             <FadeIn delay={0.3}>
               <h4 className="font-serif text-xl mb-4">Connect</h4>
               <a
+                href="tel:+18014482549"
+                onClick={(event) => trackLink('phone_click', event.currentTarget)}
+                className="mb-3 flex min-h-11 items-center justify-center text-white underline underline-offset-4 decoration-white/30 hover:decoration-white"
+              >
+                (801) 448-2549
+              </a>
+              <a
                 href="https://www.instagram.com/ramen_ichizu/"
                 target="_blank"
                 rel="noreferrer"
@@ -311,7 +295,7 @@ export default function HomeBelowFold({ onReady }: HomeBelowFoldProps) {
 function MenuCategory({ title, items, compact = false, featured = false }: { title: string; items: any[]; compact?: boolean; featured?: boolean }) {
   return (
     <FadeIn>
-      <div className="mb-10 group">
+      <div id={`menu-${title.toLowerCase().replace(/\s+/g, '-')}`} tabIndex={-1} className="mb-10 group scroll-mt-28">
         <h3 className="font-serif text-2xl md:text-3xl mb-8 flex items-center gap-4">
           <span className="relative">
             {title}
@@ -332,7 +316,7 @@ function MenuCategory({ title, items, compact = false, featured = false }: { tit
                   )}
                 </div>
                 <div aria-hidden="true" className="mx-2 min-w-3 flex-1 self-baseline border-b border-dotted border-white/15 md:border-white/25 transition-colors duration-300 group-hover/menu-item:border-white/30" />
-                <span className={`text-white/60 tabular-nums ${featured ? 'md:font-serif md:text-xl' : ''}`}>${item.price}</span>
+                <span className={`shrink-0 whitespace-nowrap text-white/80 tabular-nums ${featured ? 'md:font-serif md:text-xl' : ''}`}>${item.price}</span>
               </div>
               {!compact && item.desc && (
                 <p className="text-[13px] md:text-[15px] text-muted-foreground mt-2 leading-relaxed max-w-[85%] md:max-w-[92%] md:transition-colors md:duration-300 md:group-hover/menu-item:text-white/70">

@@ -1,6 +1,5 @@
-const CONTACT_EMAIL = "Michael.Harrison@gmail.com";
-
 import { useEffect } from 'react';
+import { trackLink } from '@/lib/track';
 
 export default function Privacy() {
   useEffect(() => {
@@ -67,18 +66,20 @@ export default function Privacy() {
           <section>
             <h2 className="mb-2 font-serif text-2xl text-white">Contact</h2>
             <p>
-              For privacy questions, email{' '}
+              For privacy questions, call{' '}
               <a
-                href={`mailto:${CONTACT_EMAIL}`}
+                href="tel:+18014482549"
+                onClick={(event) => trackLink('phone_click', event.currentTarget)}
                 className="underline underline-offset-4 decoration-white/30 transition-colors hover:text-white hover:decoration-white"
               >
-                {CONTACT_EMAIL}
+                (801) 448-2549
               </a>
               .
             </p>
+            <p className="mt-3">You can also write to Ramen Ichizu &amp; Bar, 915 Washington St, Suite #1A, Salt Lake City, UT 84101.</p>
           </section>
 
-          <p className="text-sm text-white/50">Last updated: October 6, 2026</p>
+          <p className="text-sm text-white/50">Last updated: December 7, 2026</p>
         </div>
       </article>
     </main>

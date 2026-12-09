@@ -17,6 +17,46 @@ export default function Home() {
   const menuRef = useRef<HTMLDivElement>(null);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
 
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || reduceMotion) return;
+
+    // Set native properties before requesting playback, including on Safari.
+    video.defaultMuted = true;
+    video.muted = true;
+    video.playsInline = true;
+    let pending = false;
+    let disposed = false;
+    const startVideo = () => {
+      if (disposed || document.hidden || !video.paused || pending) return;
+      pending = true;
+      void video.play().catch(() => {
+        // Browser policy may require a real user gesture. Keep the poster.
+      }).finally(() => { pending = false; });
+    };
+    video.addEventListener('loadeddata', startVideo);
+    video.addEventListener('canplay', startVideo);
+    document.addEventListener('visibilitychange', startVideo);
+    window.addEventListener('pageshow', startVideo);
+    document.addEventListener('touchend', startVideo, { passive: true });
+    document.addEventListener('pointerup', startVideo, { passive: true });
+    document.addEventListener('keydown', startVideo);
+    startVideo();
+
+    return () => {
+      disposed = true;
+      video.removeEventListener('loadeddata', startVideo);
+      video.removeEventListener('canplay', startVideo);
+      document.removeEventListener('visibilitychange', startVideo);
+      window.removeEventListener('pageshow', startVideo);
+      document.removeEventListener('touchend', startVideo);
+      document.removeEventListener('pointerup', startVideo);
+      document.removeEventListener('keydown', startVideo);
+    };
+  }, [reduceMotion]);
+
   useEffect(() => {
     setIsScrolled(scrollY.get() > 40);
     return scrollY.on('change', (latest) => setIsScrolled(latest > 40));
@@ -109,7 +149,7 @@ export default function Home() {
         <section id="hero" tabIndex={-1} aria-label="Ramen Ichizu & Bar" className="relative min-h-[42rem] h-[100svh] w-full flex items-center justify-center overflow-hidden px-6 pb-24 pt-28">
           <m.div style={{ y: reduceMotion ? 0 : heroY }} className="absolute inset-0 w-full h-full">
             <div className="absolute inset-0 bg-black/60 z-10" />
-            <video src={reduceMotion ? undefined : heroVideo} preload="metadata" autoPlay={!reduceMotion} muted loop playsInline poster={heroImg} aria-hidden="true" className="w-full h-full object-cover object-center" />
+            <video ref={videoRef} src={reduceMotion ? undefined : heroVideo} preload="auto" autoPlay={!reduceMotion} muted loop playsInline poster={heroImg} aria-hidden="true" className="w-full h-full object-cover object-center" />
           </m.div>
           <div className="relative z-20 text-center flex flex-col items-center max-w-xl">
             <span aria-hidden="true" lang="ja" className="text-[7rem] md:text-[11rem] font-serif leading-none text-white/95 mb-6">一途</span>

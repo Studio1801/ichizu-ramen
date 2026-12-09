@@ -14,8 +14,6 @@ export default function Home() {
   const heroY = useTransform(scrollY, [0, 1000], [0, 180]);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [videoPaused, setVideoPaused] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
 
@@ -69,16 +67,6 @@ export default function Home() {
     window.requestAnimationFrame(() => document.getElementById(id)?.focus({ preventScroll: true }));
   };
 
-  const toggleVideo = async () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      try { await video.play(); } catch { setVideoPaused(true); }
-    } else {
-      video.pause();
-    }
-  };
-
   const navLinks = [
     { id: 'menu', label: 'Menu' },
     { id: 'philosophy', label: 'Our Story' },
@@ -121,7 +109,7 @@ export default function Home() {
         <section id="hero" tabIndex={-1} aria-label="Ramen Ichizu & Bar" className="relative min-h-[42rem] h-[100svh] w-full flex items-center justify-center overflow-hidden px-6 pb-24 pt-28">
           <m.div style={{ y: reduceMotion ? 0 : heroY }} className="absolute inset-0 w-full h-full">
             <div className="absolute inset-0 bg-black/60 z-10" />
-            <video ref={videoRef} src={reduceMotion ? undefined : heroVideo} preload="metadata" autoPlay={!reduceMotion} muted loop playsInline poster={heroImg} onPlay={() => setVideoPaused(false)} onPause={() => setVideoPaused(true)} aria-hidden="true" className="w-full h-full object-cover object-center" />
+            <video src={reduceMotion ? undefined : heroVideo} preload="metadata" autoPlay={!reduceMotion} muted loop playsInline poster={heroImg} aria-hidden="true" className="w-full h-full object-cover object-center" />
           </m.div>
           <div className="relative z-20 text-center flex flex-col items-center max-w-xl">
             <span aria-hidden="true" lang="ja" className="text-[7rem] md:text-[11rem] font-serif leading-none text-white/95 mb-6">一途</span>
@@ -130,9 +118,6 @@ export default function Home() {
             <p className="mt-6 font-sans text-sm text-white/80">Japanese soul food in Salt Lake City's Central Ninth</p>
             <a href="#menu" className="mt-8 min-h-12 inline-flex items-center px-7 bg-white text-black font-sans text-sm hover:bg-white/85 transition-colors">Explore the menu</a>
           </div>
-          {!reduceMotion && (
-            <button onClick={toggleVideo} aria-label={videoPaused ? 'Play background video' : 'Pause background video'} className="absolute bottom-5 right-6 z-20 min-h-11 px-3 text-xs text-white/80 underline underline-offset-4">{videoPaused ? 'Play video' : 'Pause video'}</button>
-          )}
         </section>
         <HomeBelowFold />
       </main>

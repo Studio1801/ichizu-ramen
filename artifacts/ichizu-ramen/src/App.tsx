@@ -15,10 +15,10 @@ function Router() {
         </Suspense>
       </Route>
       <Route>
-        <div className="min-h-screen bg-background flex flex-col items-center justify-center text-foreground font-serif">
+        <main className="min-h-screen bg-background flex flex-col items-center justify-center text-foreground font-serif">
           <h1 className="text-4xl mb-4">404</h1>
           <p className="text-muted-foreground font-sans uppercase tracking-widest text-sm">Path not found</p>
-        </div>
+        </main>
       </Route>
     </Switch>
   );

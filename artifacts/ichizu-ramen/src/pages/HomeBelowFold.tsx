@@ -42,7 +42,7 @@ export default function HomeBelowFold() {
                   I didn't come from the restaurant industry. Ramen Ichizu started as a passion project. Once I decided to pursue it, I became obsessed with Japanese soul food.
                 </p>
                 <p>
-                  That pursuit of constant learning is what defines Ichizu. The name Ichizu (一途) reflects single-minded devotion to one path. For us, that means continually refining our ramen, food, hospitality, and the experience we create.
+                  That pursuit of constant learning is what defines Ichizu. The name Ichizu (<span lang="ja">一途</span>) reflects single-minded devotion to one path. For us, that means continually refining our ramen, food, hospitality, and the experience we create.
                 </p>
                 <p>
                   The goal has never been to build the biggest ramen shop.
@@ -64,7 +64,7 @@ export default function HomeBelowFold() {
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row-reverse gap-16 items-center">
           <div className="flex-1">
             <FadeIn>
-              <h3 className="font-sans text-xs tracking-[0.3em] uppercase text-white/40 mb-4">The Craftsman</h3>
+              <p className="font-sans text-xs tracking-[0.3em] uppercase text-white/50 mb-4">The Craftsman</p>
               <h2 className="text-4xl md:text-6xl font-serif mb-8">Chef Mike<br />Harrison</h2>
             </FadeIn>
             <FadeIn delay={0.2}>
@@ -229,7 +229,7 @@ export default function HomeBelowFold() {
 
           <div className="grid md:grid-cols-3 gap-12 font-sans text-sm">
             <FadeIn delay={0.1}>
-              <h4 className="font-serif text-xl mb-4">Location</h4>
+              <h3 className="font-serif text-xl mb-4">Location</h3>
               <p className="text-muted-foreground leading-relaxed">
                 <a
                   href="https://www.google.com/maps/search/?api=1&query=915+Washington+St+Salt+Lake+City+UT+84101"
@@ -242,12 +242,12 @@ export default function HomeBelowFold() {
                   Suite #1A<br />
                   Salt Lake City, UT 84101
                 </a><br />
-                <span className="text-white/40 mt-2 block">Central Ninth Neighborhood</span>
+                <span className="text-white/50 mt-2 block">Central Ninth Neighborhood</span>
               </p>
             </FadeIn>
 
             <FadeIn delay={0.2}>
-              <h4 className="font-serif text-xl mb-4">Hours</h4>
+              <h3 className="font-serif text-xl mb-4">Hours</h3>
               <ul className="text-muted-foreground space-y-2">
                 <li><span className="text-white/60">Mon, Wed, Thu</span><br />12PM-2:30PM / 5PM-9PM</li>
                 <li><span className="text-white/60">Tue</span><br />12PM-2:30PM (lunch only)</li>
@@ -257,7 +257,7 @@ export default function HomeBelowFold() {
             </FadeIn>
 
             <FadeIn delay={0.3}>
-              <h4 className="font-serif text-xl mb-4">Connect</h4>
+              <h3 className="font-serif text-xl mb-4">Connect</h3>
               <a
                 href="tel:+18014482549"
                 onClick={(event) => trackLink('phone_click', event.currentTarget)}
@@ -281,7 +281,7 @@ export default function HomeBelowFold() {
 
       {/* Footer */}
       <footer className="py-8 text-center text-xs font-sans bg-[#050505]">
-        <p className="tracking-wide text-white/50 md:tracking-widest md:uppercase md:text-white/30">
+        <p className="tracking-wide text-white/50 md:tracking-widest md:uppercase">
           &copy; {new Date().getFullYear()} Ramen Ichizu &amp; Bar. All Rights Reserved.
           <span aria-hidden="true" className="hidden md:inline"> · </span>
           <br className="md:hidden" />
@@ -312,7 +312,7 @@ function MenuCategory({ title, items, compact = false, featured = false }: { tit
                     {item.name}
                   </span>
                   {item.note && (
-                    <span className="ml-2 text-[10px] italic lowercase text-red-400/70 md:text-xs md:text-red-400/90">{item.note}</span>
+                    <span className="ml-2 text-[10px] italic lowercase text-red-400/80 md:text-xs md:text-red-400/90">{item.note}</span>
                   )}
                 </div>
                 <div aria-hidden="true" className="mx-2 min-w-3 flex-1 self-baseline border-b border-dotted border-white/15 md:border-white/25 transition-colors duration-300 group-hover/menu-item:border-white/30" />

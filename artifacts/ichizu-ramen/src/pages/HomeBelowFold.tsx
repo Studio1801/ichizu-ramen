@@ -64,7 +64,7 @@ export default function HomeBelowFold() {
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row-reverse gap-16 items-center">
           <div className="flex-1">
             <FadeIn>
-              <p className="font-sans text-xs tracking-[0.3em] uppercase text-white/40 mb-4">The Craftsman</p>
+              <p className="font-sans text-xs tracking-[0.3em] uppercase text-white/50 mb-4">The Craftsman</p>
               <h2 className="text-4xl md:text-6xl font-serif mb-8">Chef Mike<br />Harrison</h2>
             </FadeIn>
             <FadeIn delay={0.2}>
@@ -242,7 +242,7 @@ export default function HomeBelowFold() {
                   Suite #1A<br />
                   Salt Lake City, UT 84101
                 </a><br />
-                <span className="text-white/40 mt-2 block">Central Ninth Neighborhood</span>
+                <span className="text-white/50 mt-2 block">Central Ninth Neighborhood</span>
               </p>
             </FadeIn>
 
@@ -281,7 +281,7 @@ export default function HomeBelowFold() {
 
       {/* Footer */}
       <footer className="py-8 text-center text-xs font-sans bg-[#050505]">
-        <p className="tracking-wide text-white/50 md:tracking-widest md:uppercase md:text-white/30">
+        <p className="tracking-wide text-white/50 md:tracking-widest md:uppercase">
           &copy; {new Date().getFullYear()} Ramen Ichizu &amp; Bar. All Rights Reserved.
           <span aria-hidden="true" className="hidden md:inline"> · </span>
           <br className="md:hidden" />
@@ -312,7 +312,7 @@ function MenuCategory({ title, items, compact = false, featured = false }: { tit
                     {item.name}
                   </span>
                   {item.note && (
-                    <span className="ml-2 text-[10px] italic lowercase text-red-400/70 md:text-xs md:text-red-400/90">{item.note}</span>
+                    <span className="ml-2 text-[10px] italic lowercase text-red-400/80 md:text-xs md:text-red-400/90">{item.note}</span>
                   )}
                 </div>
                 <div aria-hidden="true" className="mx-2 min-w-3 flex-1 self-baseline border-b border-dotted border-white/15 md:border-white/25 transition-colors duration-300 group-hover/menu-item:border-white/30" />
